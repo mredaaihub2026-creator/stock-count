@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5c56">
+<title>جرد المخزن</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+<header id="top">
+  <div class="top-row">
+    <select id="sessionSel" aria-label="الجرد الحالي"></select>
+    <button id="btnNew" class="ghost" type="button">جرد جديد</button>
+  </div>
+  <div class="counts">
+    <div class="c"><b id="cItems">0</b><span>صنف</span></div>
+    <div class="c"><b id="cQty">0</b><span>إجمالي الكمية</span></div>
+  </div>
+</header>
+
+<div id="hint" class="hint">
+  <button id="hintClose" class="x" type="button" aria-label="إغلاق">✕</button>
+  <b>صوّر، اكتب العدد، احفظ.</b> الصورة هي السجل، والوصف بيتكتب لوحده. في الآخر اضغط «تصدير Excel».
+</div>
+
+<main id="list"></main>
+
+<div id="empty" class="empty">لسه مفيش حاجة. اضغط «صوّر القطعة» تحت.</div>
+
+<footer id="bar">
+  <button id="btnShot" class="shot" type="button">
+    <span class="cam">📷</span><span>صوّر القطعة</span>
+  </button>
+  <div class="bar2">
+    <button id="btnExport" type="button">تصدير Excel</button>
+    <button id="btnSettings" type="button">إعدادات</button>
+  </div>
+</footer>
+
+<input id="cam" type="file" accept="image/*" capture="environment" hidden>
+<input id="gal" type="file" accept="image/*" hidden>
+<input id="restoreFile" type="file" accept=".zip,application/zip" hidden>
+
+<!-- شيت التصوير / التعديل -->
+<section id="sheet" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <button id="shCancel" class="ghost" type="button">إلغاء</button>
+      <span id="shTitle">قطعة جديدة</span>
+      <button id="shGal" class="ghost" type="button">من المعرض</button>
+    </div>
+
+    <div class="shot-box">
+      <img id="shPhoto" alt="">
+      <div id="shNoPhoto" class="nophoto">مفيش صورة</div>
+    </div>
+
+    <div class="desc-wrap">
+      <input id="descIn" type="text" dir="auto" placeholder="الوصف (بيتكتب لوحده)" autocomplete="off">
+      <div id="descHint" class="desc-hint"></div>
+    </div>
+
+    <div class="qty-row">
+      <button class="step" data-step="-10" type="button">−10</button>
+      <div id="qtyDisp" class="qty">1</div>
+      <button class="step" data-step="10" type="button">+10</button>
+    </div>
+
+    <div class="pad">
+      <button data-k="7" type="button">7</button><button data-k="8" type="button">8</button><button data-k="9" type="button">9</button>
+      <button data-k="4" type="button">4</button><button data-k="5" type="button">5</button><button data-k="6" type="button">6</button>
+      <button data-k="1" type="button">1</button><button data-k="2" type="button">2</button><button data-k="3" type="button">3</button>
+      <button data-k="C" class="fn" type="button">مسح</button><button data-k="0" type="button">0</button><button data-k="&lt;" class="fn" type="button">⌫</button>
+    </div>
+
+    <div class="save-row">
+      <button id="shSave" class="primary" type="button">حفظ</button>
+      <button id="shSaveClose" class="secondary" type="button">حفظ وإغلاق</button>
+    </div>
+    <button id="shDel" class="danger" type="button" hidden>حذف القطعة</button>
+  </div>
+</section>
+
+<!-- الإعدادات -->
+<section id="settings" class="sheet" hidden>
+  <div class="sheet-in">
+    <div class="sheet-head">
+      <button id="stClose" class="ghost" type="button">تم</button>
+      <span>إعدادات</span>
+      <span></span>
+    </div>
+    <label class="row"><span>الوصف التلقائي من الصورة</span><input id="stAuto" type="checkbox" class="sw"></label>
+    <label class="row"><span>الكاميرا تفتح لوحدها بعد الحفظ</span><input id="stCam" type="checkbox" class="sw"></label>
+    <div class="field">
+      <label for="stKey">مفتاح Gemini (للوصف التلقائي)</label>
+      <input id="stKey" type="text" dir="ltr" autocomplete="off" spellcheck="false">
+      <div class="small">بيتخزن على الموبايل بس. لو فاضي، الوصف التلقائي بيقف وبتكتب الوصف بنفسك.</div>
+    </div>
+    <div class="field">
+      <label for="stName">اسم الجرد الحالي</label>
+      <input id="stName" type="text">
+    </div>
+    <hr>
+    <button id="stBackup" class="secondary wide" type="button">نسخة احتياطية (ملف)</button>
+    <button id="stRestore" class="secondary wide" type="button">استرجاع من نسخة</button>
+    <button id="stCsv" class="secondary wide" type="button">تصدير CSV بدل Excel</button>
+    <hr>
+    <div class="small" id="stAbout"></div>
+  </div>
+</section>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="./xlsx.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
