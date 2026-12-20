@@ -1,0 +1,12 @@
+{
+  "name": "جرد المخزن",
+  "short_name": "جرد",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#eef2f1",
+  "theme_color": "#0f5c56"
+}
