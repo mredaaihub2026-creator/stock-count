@@ -133,7 +133,7 @@
       var tstr = pad(dt.getHours()) + ':' + pad(dt.getMinutes());
       var row = '<row r="' + r + '" ht="' + ROW_PT + '" customHeight="1">';
       row += '<c r="A' + r + '"><v>' + (i + 1) + '</v></c>';
-      row += '<c r="B' + r + '" t="inlineStr" s="2"><is><t>' + xe(it.desc || '') + '</t></is></c>';
+      row += '<c r="B' + r + '" t="inlineStr" s="2"><is><t xml:space="preserve">' + xe(it.desc || '') + '</t></is></c>';
       row += '<c r="C' + r + '"><v>' + (Number(it.qty) || 0) + '</v></c>';
       row += '<c r="D' + r + '" t="inlineStr"><is><t>' + dstr + '</t></is></c>';
       row += '<c r="E' + r + '" t="inlineStr"><is><t>' + tstr + '</t></is></c>';
