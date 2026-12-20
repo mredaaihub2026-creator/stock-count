@@ -3,7 +3,7 @@
   'use strict';
 
   var GEMINI_KEY = '';        // مفتاح المستخدم من الإعدادات (اختياري)
-  var PROXY_URL = '';         // Worker بيوصف الصورة من غير مفتاح في الصفحة
+  var PROXY_URL = 'https://script.google.com/macros/s/AKfycby-cuCWQhNeqWqXP6NCYqedUeU3MbwfQHyeQ_dTXxJIq_gxFS8iXlZhs0ApHZyA4M8XnQ/exec';
   var MODELS = ['gemini-3.5-flash-lite', 'gemini-flash-lite-latest'];
   var PROMPT = 'أنت بتساعد في جرد مخزن فندق. بص للصورة واكتب وصف قصير جداً للقطعة اللي فيها: إيه هي، مادتها، لونها، وأي حاجة تميزها عن القطعة اللي جنبها على الرف. '
     + 'من 3 لـ 8 كلمات بالمصري، عبارة واحدة بس، من غير جملة كاملة ومن غير أي كلام زيادة. '
@@ -122,7 +122,7 @@
   }
   function compress(file) {
     return loadImg(file).then(function (im) {
-      return Promise.all([draw(im, 1400, 0.82), draw(im, 340, 0.72), draw(im, 900, 0.8)]);
+      return Promise.all([draw(im, 1400, 0.82), draw(im, 340, 0.72), draw(im, 640, 0.78)]);
     }).then(function (b) {
       return Promise.all([blobToDataUrl(b[1]), blobToDataUrl(b[2])]).then(function (u) {
         return { photo: b[0], thumb: u[0], api: u[1].split(',')[1] };
@@ -145,7 +145,7 @@
     if (PROXY_URL) {
       return fetch(PROXY_URL, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify({ image: b64 })
       }).then(function (r) {
         if (r.status === 429) { keyCooldown = Date.now() + 90000; return { ok: false, why: 'limit' }; }

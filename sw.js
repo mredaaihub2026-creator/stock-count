@@ -1,4 +1,4 @@
-var CACHE = 'jard-v4';
+var CACHE = 'jard-v5';
 var FILES = ['./', './index.html', './app.js', './xlsx.js', './style.css', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
