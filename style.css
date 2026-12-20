@@ -94,3 +94,5 @@ input,select{font-family:inherit;font-size:inherit}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 
 .toast{position:fixed;bottom:calc(160px + env(safe-area-inset-bottom));inset-inline:24px;background:#12211f;color:#fff;padding:13px 16px;border-radius:12px;font-size:15px;z-index:90;text-align:center;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+
+[hidden]{display:none !important}
